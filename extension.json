@@ -1,10 +1,10 @@
 {
   "$": "ime.extension.theme",
   "meta": {
-    "id": "io.github.aaguirrek.wp_florisboard",
-    "version": "2.0.0",
+    "id": "io.github.supsm.wp_florisboard",
+    "version": "2.0.1",
     "title": "Windows Phone 8.1 Metro",
-    "description": "Authentic Windows Phone 8.1 Metro theme for FlorisBoard with full Snygg v2 support (clipboard, smartbar, autofill chips, emojis, language picker, and high-contrast readability)",
+    "description": "Authentic Windows Phone 8.1 Metro theme for FlorisBoard with Cobalt #0050EF accent and full Snygg v2 support (clipboard, smartbar, autofill chips, emojis, language picker, and high-contrast readability)",
     "maintainers": [ "aaguirrek", "supsm" ],
     "license": "MIT"
   },
