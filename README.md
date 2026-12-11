@@ -1,38 +1,44 @@
-# WP FlorisBoard
-Windows Phone theme for [FlorisBoard](https://github.com/florisboard/florisboard). It's not perfect, but I think it's pretty close.  
-![WP Dark](https://github.com/supsm/wp-florisboard/assets/60897356/f2b2fb29-7e98-48c1-8c1c-eeb0aa5afd7f)
-![WP Light](https://github.com/supsm/wp-florisboard/assets/60897356/a713f6ec-5615-412f-863a-2c888a55fde6)
+# WP FlorisBoard — Windows Phone 8.1 Metro (v2.0.0)
 
+Tema auténtico **Windows Phone 8.1 Metro** para [FlorisBoard](https://github.com/florisboard/florisboard) (compatible con `v0.5.x` y `v0.6.x` — Snygg v2), basado originalmente en [supsm/wp-florisboard](https://github.com/supsm/wp-florisboard) y reconstruido por completo para corregir legibilidad, portapapeles, Smartbar, chips de texto copiado, autocompletado y todos los paneles modernos de FlorisBoard.
 
-## Install from Addons Store
-1. Install [FlorisBoard](https://github.com/florisboard/florisboard)
-2. Open the [Florisboard Addons Store](https://beta.addons.florisboard.org). You can also go to `Addons & Extensions -> Visit Addons Store` in the Florisboard app
-3. Find [this theme](https://beta.addons.florisboard.org/projects/windows-phone-29) in the Addons Store
-4. Download and open the .flex file with FlorisBoard. Alternatively, open Florisboard and go to `Addons & Extensions -> Import`, selecting the .flex file you downloaded.
+## Qué se corrigió en v2.0.0
+- **Portapapeles completo (27 reglas `clipboard-*`)**: encabezado, tarjetas de elementos fijados y recientes, subelementos, botones de acción rápida, menú emergente de acciones (`clipboard-item-actions-popup*`), vista previa de imágenes, indicadores de historial vacío/desactivado y diálogo de *Borrar todo*, todo con alto contraste y geometría cuadrada Metro sin bordes redondeados.
+- **Smartbar y chip de texto copiado (`smartbar-candidate-clip*`)**: barra superior y botones rápidos visibles en claro y oscuro, texto copiado truncado limpiamente con elipsis y acción de pegado con acento claro al presionar.
+- **Autocompletado inline (`inline-autofill-chip`)**: estilo Metro nítido compatible con gestores de contraseñas y bóvedas (como la Bóveda de WP Launcher) para credenciales y códigos OTP/2FA.
+- **Legibilidad y contraste mejorados**:
+  - `WP 8.1 Dark`: canvas `#141414`, teclas `#333333`, especiales `#474747`, texto blanco puro `#FFFFFF` y hints `#B8B8B8`.
+  - `WP 8.1 Light`: canvas `#E6E6E6`, teclas `#FFFFFF`, especiales `#D4D4D4`, texto negro puro `#000000` y hints `#555555`.
+  - Acento por defecto: **Cobalto Windows Phone 8.1 (`#0050EF`)**, fácilmente personalizable.
+- **Paneles adicionales cubiertos**: selector de idiomas (`subtype-panel*`), emojis y categorías (`media-emoji-*`), barra de texto extraído, modo una mano (`one-handed-panel*`), modo incógnito, teclado flotante y popups de acentos/caracteres alternativos con estado enfocado en color de acento.
 
-## Install from Github
-1. Install [FlorisBoard](https://github.com/florisboard/florisboard)
-2. `Code -> Download ZIP` on Github or `git clone`. Alternatively, use [Github ZIP direct download](https://github.com/supsm/wp-florisboard/archive/master.zip)
-3. If you downloaded a .zip, unzip it and enter the extracted folder. `git clone` users should simply enter the local repository directory
-4. Create a .zip file of the repository contents. `extension.json`, `stylesheets/`, etc should be at the top level of the .zip file
-5. Open FlorisBoard and go to `Addons & Extensions -> Import`, then select the .zip file you just created
+## Instalación rápida (recomendado)
+1. Instala [FlorisBoard](https://github.com/florisboard/florisboard) (`v0.5.x` o `v0.6.x`).
+2. Descarga el archivo **`wp-florisboard-v2.0.0.flex`** desde la sección [Releases](https://github.com/aaguirrek/wp-florisboard/releases).
+3. Abre FlorisBoard y ve a **`Addons & Extensions` -> `Import`** (o abre el archivo `.flex` directamente con FlorisBoard).
+4. Ve a **`Theme` -> `Day theme` / `Night theme`** y selecciona **`Windows Phone 8.1 Metro`** (`WP 8.1 Light` / `WP 8.1 Dark`).
 
-## FlorisBoard settings
-Some things cannot be changed from a theme. Here are some options that can be changed:
-- `Keyboard -> Spacebar label` - Current language
-- `Keyboard -> Layout -> Key spacing` - 2.0 dp / 2.0 dp
-- `Smartbar -> Layout` - Suggestions only
-- `Suggestions & Corrections -> Suggestions -> Display suggestions` - ON (nonfunctional as of 0.5.2 but I guess it helps the aesthetic)
+## Instalación manual desde el repositorio
+1. Clona o descarga el repositorio.
+2. Comprime `extension.json` y la carpeta `stylesheets/` en la raíz de un `.zip` (renómbralo a `.flex` si prefieres).
+3. En FlorisBoard ve a `Addons & Extensions -> Import` y selecciona el archivo.
 
-Other settings are mostly just personal preference, but there are some things which may make it more similar to Windows Phone behavior.
+## Ajustes recomendados en FlorisBoard
+Algunas opciones pertenecen a FlorisBoard y complementan el estilo Windows Phone 8.1:
+- `Keyboard -> Spacebar label`: **Current language**
+- `Keyboard -> Layout -> Key spacing`: **2.0 dp / 2.0 dp**
+- `Smartbar -> Layout`: **Suggestions & actions** (o **Actions only** según preferencia)
+- `Clipboard -> Enable clipboard history`: **ON** y **Show clipboard suggestions in Smartbar**: **ON**
 
-## Customization
-### Accent Color
-The accent color is used when a key is pressed, to display caps lock, and the currently selected emoji tab in the emoji screen. The default one is basically a placeholder and can be changed easily. Navigate to `Theme -> Manage installed themes -> Windows Phone Keyboard -> Edit -> Light/Dark -> Edit` and you will find the following relevant variables:
-- `--accent-color`: the accent color
-- `--accent-color-foreground`: the font color used when the accent color is used as a background (e.g. during keypress and caps lock)
-- `--accent-color-glide`: the accent color to use for glide input. This should be the same color as `--accent-color`, but with some transparency. I have found that `0x40` works decently.
-### Windows 8 Phone
-Navigate to `Theme -> Manage installed themes -> Windows Phone Keyboard -> Edit -> Light/Dark -> Edit` and make the following changes:
-- `--key-background`: set to `#474747` for dark and `#ffffff` for light
-- `--special-key-background`: set to same values as `--key-background`
+## Personalización del color de acento
+Por defecto usa **Cobalto (`#0050EF`)** para coincidir con Windows Phone 8.1. Para cambiarlo desde FlorisBoard:
+`Theme -> Manage installed themes -> Windows Phone 8.1 Metro -> Edit -> WP 8.1 Dark / WP 8.1 Light -> Edit`
+
+Variables principales en `@defines`:
+- `--accent-color`: color de acento principal (por defecto `#0050EF`)
+- `--accent-color-foreground`: color de texto/icono sobre el acento (`#FFFFFF`)
+- `--accent-color-glide`: estela de escritura deslizada (`rgba(0, 80, 239, 0.35)`)
+
+## Créditos
+- Tema original: [supsm/wp-florisboard](https://github.com/supsm/wp-florisboard) (licencia MIT).
+- Rediseño Snygg v2 y correcciones completas v2.0.0: [aaguirrek/wp-florisboard](https://github.com/aaguirrek/wp-florisboard).
